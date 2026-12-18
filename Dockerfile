@@ -34,4 +34,4 @@ RUN chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cac
 RUN chmod -R 775 /var/www/html/storage /var/www/html/bootstrap/cache /var/www/html/public
 
 EXPOSE 80
-CMD mkdir -p /var/www/html/database && touch /var/www/html/database/database.sqlite && php artisan optimize:clear && (php artisan migrate --force || true) && (php artisan storage:link || true) && apache2-foreground
+CMD mkdir -p /var/www/html/database && touch /var/www/html/database/database.sqlite && (php artisan migrate --force || true) && php artisan optimize:clear && (php artisan storage:link || true) && apache2-foreground
