@@ -1,48 +1,37 @@
 <x-guest-layout>
-    <form method="POST" action="{{ url('/register/student') }}">
+    <h1 class="auth__title">Create a student account</h1>
+    <p class="auth__sub">Register under your college to apply for approved jobs.</p>
+
+    <form method="POST" action="{{ url('/register/student') }}" class="auth__form">
         @csrf
-        <h2 class="text-xl font-bold mb-4 text-gray-800">Student Registration</h2>
 
-        @if($errors->any())
-            <div class="mb-4 p-3 bg-red-50 border border-red-200 rounded text-sm text-red-700">
-                <ul class="list-disc ml-5">
-                    @foreach($errors->all() as $error)
-                        <li>{{ $error }}</li>
-                    @endforeach
-                </ul>
-            </div>
-        @endif
+        @include('layouts.partials.alerts')
 
-        <div class="grid grid-cols-2 gap-4 mb-4">
-            <div>
-                <x-input-label for="name" value="Full Name" />
-                <x-text-input id="name" class="block mt-1 w-full" type="text" name="name" :value="old('name')" required />
+        <div class="form-grid">
+            <div class="field">
+                <x-input-label for="name" value="Full name" />
+                <x-text-input id="name" type="text" name="name" :value="old('name')" placeholder="Your full name" required />
             </div>
-            <div>
-                <x-input-label for="email" value="Email" />
-                <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required />
+            <div class="field">
+                <x-input-label for="email" value="Email address" />
+                <x-text-input id="email" type="email" name="email" :value="old('email')" placeholder="you@college.edu" required />
             </div>
-        </div>
 
-        <div class="grid grid-cols-2 gap-4 mb-4">
-            <div>
+            <div class="field">
                 <x-input-label for="college_id" value="College" />
-                <select name="college_id" id="college_id" required
-                        class="block mt-1 w-full border-gray-300 rounded-md shadow-sm"
-                        onchange="filterDepartments()">
-                    <option value="">Select College...</option>
-                    @foreach($colleges as $c)
+                <select name="college_id" id="college_id" required class="select" onchange="filterDepartments()">
+                    <option value="">Select college…</option>
+                    @foreach ($colleges as $c)
                         <option value="{{ $c->id }}" @selected(old('college_id') == $c->id)>{{ $c->name }}</option>
                     @endforeach
                 </select>
             </div>
-            <div>
+            <div class="field">
                 <x-input-label for="department_id" value="Department" />
-                <select name="department_id" id="department_id" required
-                        class="block mt-1 w-full border-gray-300 rounded-md shadow-sm">
-                    <option value="">Select college first...</option>
-                    @foreach($colleges as $c)
-                        @foreach($c->departments as $d)
+                <select name="department_id" id="department_id" required class="select">
+                    <option value="">Select college first…</option>
+                    @foreach ($colleges as $c)
+                        @foreach ($c->departments as $d)
                             <option value="{{ $d->id }}" data-college="{{ $c->id }}" @selected(old('department_id') == $d->id)>
                                 {{ $d->name }}
                             </option>
@@ -50,36 +39,36 @@
                     @endforeach
                 </select>
             </div>
-        </div>
 
-        <div class="mb-4">
-            <x-input-label for="enrollment_no" value="Enrollment Number" />
-            <x-text-input id="enrollment_no" class="block mt-1 w-full" type="text" name="enrollment_no" :value="old('enrollment_no')" required />
-        </div>
+            <div class="field field--full">
+                <x-input-label for="enrollment_no" value="Enrollment number" />
+                <x-text-input id="enrollment_no" type="text" name="enrollment_no" :value="old('enrollment_no')" placeholder="e.g. 21BCS1234" required />
+            </div>
 
-        <div class="grid grid-cols-2 gap-4 mb-4">
-            <div>
+            <div class="field">
                 <x-input-label for="password" value="Password" />
-                <x-text-input id="password" class="block mt-1 w-full" type="password" name="password" required />
-                <p class="text-xs text-gray-500 mt-1">Min 6 chars, 1 uppercase, 1 number</p>
+                <x-text-input id="password" type="password" name="password" placeholder="Min 6 chars, 1 uppercase, 1 number" required />
             </div>
-            <div>
-                <x-input-label for="password_confirmation" value="Confirm Password" />
-                <x-text-input id="password_confirmation" class="block mt-1 w-full" type="password" name="password_confirmation" required />
+            <div class="field">
+                <x-input-label for="password_confirmation" value="Confirm password" />
+                <x-text-input id="password_confirmation" type="password" name="password_confirmation" placeholder="Repeat password" required />
+            </div>
+
+            <div class="field field--full">
+                <label class="checkbox">
+                    <input type="checkbox" name="dpdp_consent" required>
+                    <span>I consent to the collection and processing of my personal data in accordance with the DPDP Act, 2023.</span>
+                </label>
             </div>
         </div>
 
-        <div class="mb-6">
-            <label class="inline-flex items-start">
-                <input type="checkbox" name="dpdp_consent" class="rounded border-gray-300 text-indigo-600 shadow-sm mt-1" required>
-                <span class="ms-2 text-sm text-gray-600">
-                    I consent to the collection and processing of my personal data in accordance with the DPDP Act, 2023.
-                </span>
-            </label>
-        </div>
-
-        <button type="submit" class="w-full bg-blue-600 text-white py-2 rounded shadow hover:bg-blue-700">Register as Student</button>
+        <button type="submit" class="btn btn--primary btn--block btn--lg">Register as student</button>
     </form>
+
+    <div class="auth__register">
+        <p>Already registered?</p>
+        <a href="{{ route('login') }}" class="auth__link">Log in to your account</a>
+    </div>
 
     <script>
         function filterDepartments() {
@@ -93,7 +82,7 @@
 
             const placeholder = deptSelect.querySelector('option[value=""]');
             if (placeholder) {
-                placeholder.textContent = collegeId ? 'Select Department...' : 'Select college first...';
+                placeholder.textContent = collegeId ? 'Select department…' : 'Select college first…';
             }
 
             const selected = deptSelect.options[deptSelect.selectedIndex];

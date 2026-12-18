@@ -1,59 +1,62 @@
 <x-guest-layout>
-    <form method="POST" action="{{ url('/register/company') }}">
+    <h1 class="auth__title">Register your company</h1>
+    <p class="auth__sub">Create a recruiter account and start hiring from verified campuses.</p>
+
+    <form method="POST" action="{{ url('/register/company') }}" class="auth__form">
         @csrf
-        <h2 class="text-xl font-bold mb-4 text-gray-800">Company Registration</h2>
-        
-        <div class="grid grid-cols-2 gap-4 mb-4">
-            <div>
-                <x-input-label for="company_name" value="Company Name" />
-                <x-text-input id="company_name" class="block mt-1 w-full" type="text" name="company_name" required />
-            </div>
-            <div>
-                <x-input-label for="industry" value="Industry (e.g., IT, Finance)" />
-                <x-text-input id="industry" class="block mt-1 w-full" type="text" name="industry" required />
-            </div>
-        </div>
 
-        <div class="grid grid-cols-2 gap-4 mb-4">
-            <div>
-                <x-input-label for="hr_name" value="HR Contact Name" />
-                <x-text-input id="hr_name" class="block mt-1 w-full" type="text" name="hr_name" required />
-            </div>
-            <div>
-                <x-input-label for="hr_phone" value="HR Phone" />
-                <x-text-input id="hr_phone" class="block mt-1 w-full" type="text" name="hr_phone" required />
-            </div>
-        </div>
+        @include('layouts.partials.alerts')
 
-        <div class="grid grid-cols-2 gap-4 mb-4">
-            <div>
-                <x-input-label for="name" value="Login Name (Your Name)" />
-                <x-text-input id="name" class="block mt-1 w-full" type="text" name="name" required />
+        <div class="form-grid">
+            <div class="field">
+                <x-input-label for="company_name" value="Company name" />
+                <x-text-input id="company_name" type="text" name="company_name" :value="old('company_name')" placeholder="Legal company name" required />
             </div>
-            <div>
-                <x-input-label for="email" value="Company Email" />
-                <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" required />
+            <div class="field">
+                <x-input-label for="industry" value="Industry" />
+                <x-text-input id="industry" type="text" name="industry" :value="old('industry')" placeholder="e.g. IT, finance, manufacturing" required />
             </div>
-        </div>
 
-        <div class="grid grid-cols-2 gap-4 mb-4">
-            <div>
+            <div class="field">
+                <x-input-label for="hr_name" value="HR contact name" />
+                <x-text-input id="hr_name" type="text" name="hr_name" :value="old('hr_name')" placeholder="Primary recruiter" required />
+            </div>
+            <div class="field">
+                <x-input-label for="hr_phone" value="HR phone" />
+                <x-text-input id="hr_phone" type="text" name="hr_phone" :value="old('hr_phone')" placeholder="+91…" required />
+            </div>
+
+            <div class="field">
+                <x-input-label for="name" value="Login name" />
+                <x-text-input id="name" type="text" name="name" :value="old('name')" placeholder="Your display name" required />
+            </div>
+            <div class="field">
+                <x-input-label for="email" value="Company email" />
+                <x-text-input id="email" type="email" name="email" :value="old('email')" placeholder="hr@company.com" required />
+            </div>
+
+            <div class="field">
                 <x-input-label for="password" value="Password" />
-                <x-text-input id="password" class="block mt-1 w-full" type="password" name="password" required />
+                <x-text-input id="password" type="password" name="password" placeholder="Min 6 chars, 1 uppercase, 1 number" required />
             </div>
-            <div>
-                <x-input-label for="password_confirmation" value="Confirm Password" />
-                <x-text-input id="password_confirmation" class="block mt-1 w-full" type="password" name="password_confirmation" required />
+            <div class="field">
+                <x-input-label for="password_confirmation" value="Confirm password" />
+                <x-text-input id="password_confirmation" type="password" name="password_confirmation" placeholder="Repeat password" required />
+            </div>
+
+            <div class="field field--full">
+                <label class="checkbox">
+                    <input type="checkbox" name="dpdp_consent" required>
+                    <span>I consent to the DPDP Act, 2023 data collection policy.</span>
+                </label>
             </div>
         </div>
 
-        <div class="mb-6">
-            <label class="inline-flex items-center">
-                <input type="checkbox" name="dpdp_consent" class="rounded border-gray-300 text-indigo-600 shadow-sm" required>
-                <span class="ms-2 text-sm text-gray-600">I consent to the DPDP Act 2023 data collection policy.</span>
-            </label>
-        </div>
-
-        <button type="submit" class="w-full bg-orange-600 text-white py-2 rounded shadow hover:bg-orange-700">Register as Company</button>
+        <button type="submit" class="btn btn--primary btn--block btn--lg">Register as company</button>
     </form>
+
+    <div class="auth__register">
+        <p>Already registered?</p>
+        <a href="{{ route('login') }}" class="auth__link">Log in to your account</a>
+    </div>
 </x-guest-layout>

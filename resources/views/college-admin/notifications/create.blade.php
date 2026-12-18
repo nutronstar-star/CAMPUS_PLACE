@@ -1,32 +1,45 @@
 @extends('layouts.college-admin')
+
+@section('page-title', 'Send announcement')
+
 @section('content')
-    <div class="max-w-3xl mx-auto">
-        <div class="mb-6">
-            <h1 class="text-2xl font-bold text-gray-800">Send Announcement</h1>
-            <p class="text-gray-500">Send a notification to all registered students in your college.</p>
-        </div>
-
-        @if(session('success'))
-            <div class="bg-green-100 border-l-4 border-green-500 text-green-700 p-4 mb-6">{{ session('success') }}</div>
-        @endif
-
-        <div class="bg-white shadow-sm rounded-lg border border-gray-200 p-8">
-            <form action="{{ route('college.notifications.store') }}" method="POST">
-                @csrf
-                <div class="mb-6">
-                    <label class="block text-sm font-medium text-gray-700 mb-1">Notification Title</label>
-                    <input type="text" name="title" required placeholder="e.g., Google Placement Drive" class="w-full border-gray-300 rounded-md shadow-sm focus:border-sky-500 focus:ring-sky-500">
-                </div>
-
-                <div class="mb-6">
-                    <label class="block text-sm font-medium text-gray-700 mb-1">Message</label>
-                    <textarea name="message" rows="5" required placeholder="Type your announcement here..." class="w-full border-gray-300 rounded-md shadow-sm focus:border-sky-500 focus:ring-sky-500"></textarea>
-                </div>
-
-                <div class="flex justify-end">
-                    <button type="submit" class="bg-sky-600 hover:bg-sky-700 text-white font-medium py-2 px-6 rounded shadow transition">Send to All Students</button>
-                </div>
-            </form>
-        </div>
+    <div class="page-bar">
+        <p class="page-sub">Send a notification to every registered student at your college.</p>
     </div>
+
+    @include('layouts.partials.alerts')
+
+    <form action="{{ route('college.notifications.store') }}" method="POST" class="card form-card">
+        @csrf
+
+        <div class="card__head">
+            <div>
+                <h3 class="card__title">New announcement</h3>
+                <p class="card__sub">Students see this in their notification bell instantly.</p>
+            </div>
+            <span class="badge badge--accent"><x-icon name="bell" class="ic--sm" /> Broadcast</span>
+        </div>
+
+        <div class="card__body">
+            <div class="stack stack--sm">
+                <div class="field">
+                    <label class="label" for="title">Notification title</label>
+                    <input id="title" type="text" name="title" value="{{ old('title') }}" required
+                           placeholder="e.g. Google Placement Drive" class="input">
+                </div>
+
+                <div class="field">
+                    <label class="label" for="message">Message</label>
+                    <textarea id="message" name="message" rows="5" required class="textarea"
+                              placeholder="Type your announcement here...">{{ old('message') }}</textarea>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn--primary">
+                    <x-icon name="send" /> Send to all students
+                </button>
+            </div>
+        </div>
+    </form>
 @endsection

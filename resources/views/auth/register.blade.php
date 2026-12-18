@@ -1,64 +1,38 @@
 <x-guest-layout>
-    <form method="POST" action="{{ route('register') }}">
-        @csrf
+    <h1 class="auth__title">Create a student account</h1>
+    <p class="auth__sub">Join through your college and start applying to approved jobs.</p>
 
-        <!-- Name -->
-        <div>
-            <x-input-label for="name" :value="__('Name')" />
-            <x-text-input id="name" class="block mt-1 w-full" type="text" name="name" :value="old('name')" required autofocus autocomplete="name" />
-            <x-input-error :messages="$errors->get('name')" class="mt-2" />
-        </div>
+    <div class="role-options">
+        <a href="{{ route('register.student') }}" class="role-option">
+            <span class="role-option__icon"><x-icon name="graduation" /></span>
+            <span>
+                <span class="role-option__title">I am a student</span>
+                <span class="role-option__text">Apply to jobs approved by your college.</span>
+            </span>
+            <x-icon name="arrow-right" class="role-option__arrow" />
+        </a>
 
-        <!-- Email Address -->
-        <div class="mt-4">
-            <x-input-label for="email" :value="__('Email')" />
-            <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autocomplete="username" />
-            <x-input-error :messages="$errors->get('email')" class="mt-2" />
-        </div>
+        <a href="{{ route('register.college') }}" class="role-option">
+            <span class="role-option__icon"><x-icon name="building" /></span>
+            <span>
+                <span class="role-option__title">I am a college / TPO</span>
+                <span class="role-option__text">Run placements, approve jobs and report outcomes.</span>
+            </span>
+            <x-icon name="arrow-right" class="role-option__arrow" />
+        </a>
 
-        <!-- Password -->
-        <div class="mt-4">
-            <x-input-label for="password" :value="__('Password')" />
+        <a href="{{ route('register.company') }}" class="role-option">
+            <span class="role-option__icon"><x-icon name="briefcase" /></span>
+            <span>
+                <span class="role-option__title">I am a company</span>
+                <span class="role-option__text">Post jobs and hire campus-ready talent.</span>
+            </span>
+            <x-icon name="arrow-right" class="role-option__arrow" />
+        </a>
+    </div>
 
-            <x-text-input id="password" class="block mt-1 w-full"
-                            type="password"
-                            name="password"
-                            required autocomplete="new-password" />
-
-            <x-input-error :messages="$errors->get('password')" class="mt-2" />
-        </div>
-
-        <!-- Confirm Password -->
-        <div class="mt-4">
-            <x-input-label for="password_confirmation" :value="__('Confirm Password')" />
-
-            <x-text-input id="password_confirmation" class="block mt-1 w-full"
-                            type="password"
-                            name="password_confirmation" required autocomplete="new-password" />
-
-            <x-input-error :messages="$errors->get('password_confirmation')" class="mt-2" />
-        </div>
-
-                <!-- DPDP Consent -->
-        <div class="mt-4">
-            <label for="dpdp_consent" class="inline-flex items-center">
-                <input id="dpdp_consent" type="checkbox" class="rounded border-gray-300 text-indigo-600 shadow-sm focus:ring-indigo-500" name="dpdp_consent" required>
-                <span class="ms-2 text-sm text-gray-600">
-                    I consent to the collection and processing of my personal data in accordance with the <a href="#" class="underline text-sm text-gray-900 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">DPDP Act, 2023</a>.
-                </span>
-            </label>
-            <x-input-error :messages="$errors->get('dpdp_consent')" class="mt-2" />
-        </div>
-
-        <div class="flex items-center justify-end mt-4">
-            <a class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500" href="{{ route('login') }}">
-                {{ __('Already registered?') }}
-            </a>
-
-            <x-primary-button class="ms-4">
-                {{ __('Register') }}
-            </x-primary-button>
-        </div>
-    </form>
+    <div class="auth__register">
+        <p>Already have an account?</p>
+        <a href="{{ route('login') }}" class="btn btn--block">Log in instead</a>
+    </div>
 </x-guest-layout>
-

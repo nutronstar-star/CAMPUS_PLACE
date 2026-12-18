@@ -1,20 +1,38 @@
 <x-guest-layout>
-    <div class="mb-6 text-center">
-        <h2 class="text-2xl font-bold text-gray-800">Join CampusPlace</h2>
-        <p class="text-gray-500 text-sm">Select your role to get started</p>
+    <h1 class="auth__title">Join CampusPlace</h1>
+    <p class="auth__sub">Pick the account that fits you. Every role gets its own secure workspace.</p>
+
+    <div class="role-options">
+        <a href="{{ route('register.student') }}" class="role-option role-option--student">
+            <span class="role-option__icon"><x-icon name="graduation" /></span>
+            <span>
+                <span class="role-option__title">I am a student</span>
+                <span class="role-option__text">Apply to jobs approved by your college.</span>
+            </span>
+            <x-icon name="arrow-right" class="role-option__arrow" />
+        </a>
+
+        <a href="{{ route('register.college') }}" class="role-option role-option--college">
+            <span class="role-option__icon"><x-icon name="building" /></span>
+            <span>
+                <span class="role-option__title">I am a college / TPO</span>
+                <span class="role-option__text">Run placements, approve jobs and report outcomes.</span>
+            </span>
+            <x-icon name="arrow-right" class="role-option__arrow" />
+        </a>
+
+        <a href="{{ route('register.company') }}" class="role-option role-option--company">
+            <span class="role-option__icon"><x-icon name="briefcase" /></span>
+            <span>
+                <span class="role-option__title">I am a company</span>
+                <span class="role-option__text">Post jobs and hire campus-ready talent.</span>
+            </span>
+            <x-icon name="arrow-right" class="role-option__arrow" />
+        </a>
     </div>
-    <div class="space-y-4">
-        <a href="{{ route('register.student') }}" class="block p-4 bg-blue-50 border border-blue-200 rounded-lg hover:bg-blue-100 transition">
-            <h3 class="font-bold text-blue-900">I am a Student</h3>
-            <p class="text-xs text-blue-700">Apply to jobs from your college.</p>
-        </a>
-        <a href="{{ route('register.company') }}" class="block p-4 bg-orange-50 border border-orange-200 rounded-lg hover:bg-orange-100 transition">
-            <h3 class="font-bold text-orange-900">I am a Company</h3>
-            <p class="text-xs text-orange-700">Post jobs and hire top talent.</p>
-        </a>
-        <a href="{{ route('register.college') }}" class="block p-4 bg-sky-50 border border-sky-200 rounded-lg hover:bg-sky-100 transition">
-            <h3 class="font-bold text-sky-900">I am a College (TPO)</h3>
-            <p class="text-xs text-sky-700">Register your college placement cell.</p>
-        </a>
+
+    <div class="auth__register">
+        <p>Already have an account?</p>
+        <a href="{{ route('login') }}" class="btn btn--block">Log in instead</a>
     </div>
 </x-guest-layout>

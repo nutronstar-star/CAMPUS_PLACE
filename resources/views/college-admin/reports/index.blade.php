@@ -1,168 +1,185 @@
 @extends('layouts.college-admin')
+
+@section('page-title', 'Placement reports')
+
 @section('content')
-    <div class="mb-6 flex flex-col md:flex-row md:justify-between md:items-center gap-4">
-        <div>
-            <h1 class="text-2xl font-bold text-gray-800">College Placement Reports</h1>
-            <p class="text-gray-500">Department-wise, company-wise, and package analytics for your college.</p>
-        </div>
-        <form method="GET" class="flex items-center gap-2">
-            <label class="text-sm text-gray-600">Year:</label>
-            <select name="year" onchange="this.form.submit()" class="border-gray-300 rounded-md text-sm">
-                <option value="">All Years</option>
-                @foreach($years as $y)
-                    <option value="{{ $y }}" @selected($year == $y)>{{ $y }}</option>
-                @endforeach
-            </select>
-        </form>
-    </div>
-
-    {{-- Stat cards --}}
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-        <div class="bg-white rounded-lg shadow-sm border border-gray-100 p-6 border-l-4 border-sky-500">
-            <p class="text-sm text-gray-500 font-medium">Total Students</p>
-            <p class="text-3xl font-bold text-gray-800">{{ $stats['total_students'] }}</p>
-        </div>
-        <div class="bg-white rounded-lg shadow-sm border border-gray-100 p-6 border-l-4 border-emerald-500">
-            <p class="text-sm text-gray-500 font-medium">Placed Students</p>
-            <p class="text-3xl font-bold text-gray-800">{{ $stats['placed_students'] }}</p>
-            <p class="text-xs text-emerald-600 mt-1">{{ $stats['placement_rate'] }}% placement rate</p>
-        </div>
-        <div class="bg-white rounded-lg shadow-sm border border-gray-100 p-6 border-l-4 border-amber-500">
-            <p class="text-sm text-gray-500 font-medium">Highest Package</p>
-            <p class="text-2xl font-bold text-gray-800">₹{{ number_format($stats['highest_package']) }}</p>
-        </div>
-        <div class="bg-white rounded-lg shadow-sm border border-gray-100 p-6 border-l-4 border-indigo-500">
-            <p class="text-sm text-gray-500 font-medium">Average / Median</p>
-            <p class="text-xl font-bold text-gray-800">₹{{ number_format($stats['average_package']) }}</p>
-            <p class="text-xs text-gray-500 mt-1">Median ₹{{ number_format($stats['median_package']) }}</p>
+    <div class="page-bar">
+        <p class="page-sub">Department-wise, company-wise and package analytics for your college.</p>
+        <div class="page-actions">
+            <form method="GET" class="inline-form">
+                <label class="label" for="year">Year</label>
+                <select id="year" name="year" onchange="this.form.submit()" class="select select--auto">
+                    <option value="">All years</option>
+                    @foreach ($years as $y)
+                        <option value="{{ $y }}" @selected($year == $y)>{{ $y }}</option>
+                    @endforeach
+                </select>
+            </form>
         </div>
     </div>
 
-    {{-- Export buttons --}}
-    <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6 mb-8">
-        <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+    <div class="stat-grid">
+        <article class="stat">
+            <span class="stat__icon stat__icon--sky"><x-icon name="users" /></span>
+            <p class="stat__label">Total students</p>
+            <p class="stat__value">{{ $stats['total_students'] }}</p>
+            <p class="stat__meta">Eligible strength</p>
+        </article>
+        <article class="stat">
+            <span class="stat__icon stat__icon--emerald"><x-icon name="award" /></span>
+            <p class="stat__label">Placed students</p>
+            <p class="stat__value">{{ $stats['placed_students'] }}</p>
+            <p class="stat__meta stat__meta--success">{{ $stats['placement_rate'] }}% placement rate</p>
+        </article>
+        <article class="stat">
+            <span class="stat__icon stat__icon--amber"><x-icon name="wallet" /></span>
+            <p class="stat__label">Highest package</p>
+            <p class="stat__value">₹{{ number_format($stats['highest_package']) }}</p>
+            <p class="stat__meta">Per annum</p>
+        </article>
+        <article class="stat">
+            <span class="stat__icon stat__icon--indigo"><x-icon name="chart" /></span>
+            <p class="stat__label">Average / median</p>
+            <p class="stat__value">₹{{ number_format($stats['average_package']) }}</p>
+            <p class="stat__meta">Median ₹{{ number_format($stats['median_package']) }}</p>
+        </article>
+    </div>
+
+    <section class="card mb-6">
+        <div class="card__body export-bar">
             <div>
-                <h3 class="font-bold text-gray-800">Export Reports</h3>
-                <p class="text-sm text-gray-500 mt-1">Download CSV files. Open directly in Excel, Google Sheets, or LibreOffice.</p>
+                <h3 class="card__title">Export reports</h3>
+                <p class="card__sub">Download CSV files. Open directly in Excel, Google Sheets or LibreOffice.</p>
             </div>
-            <div class="flex flex-wrap gap-3">
-                <a href="{{ route('college.reports.export', ['year' => $year]) }}"
-                   class="inline-flex items-center gap-2 bg-sky-600 text-white px-5 py-2 rounded shadow hover:bg-sky-700 transition font-medium text-sm">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1M4 12l8 8m0 0l8-8m-8 8V4" />
-                    </svg>
-                    Placement Records CSV
+            <div class="page-actions">
+                <a href="{{ route('college.reports.export', ['year' => $year]) }}" class="btn btn--primary">
+                    <x-icon name="download" /> Placement records CSV
                 </a>
-                <a href="{{ route('college.reports.export-departments', ['year' => $year]) }}"
-                   class="inline-flex items-center gap-2 bg-emerald-600 text-white px-5 py-2 rounded shadow hover:bg-emerald-700 transition font-medium text-sm">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                    </svg>
-                    Department Summary CSV
+                <a href="{{ route('college.reports.export-departments', ['year' => $year]) }}" class="btn">
+                    <x-icon name="download" /> Department summary CSV
                 </a>
             </div>
         </div>
+    </section>
+
+    <div class="grid grid-2 mb-6">
+        <section class="card">
+            <div class="card__head">
+                <div>
+                    <h3 class="card__title">Department-wise placement</h3>
+                    <p class="card__sub">Placed vs total students per department</p>
+                </div>
+            </div>
+            <div class="table-wrap">
+                <table class="data-table data-table--compact">
+                    <thead>
+                        <tr>
+                            <th>Department</th>
+                            <th class="num">Students</th>
+                            <th class="num">Placed</th>
+                            <th class="num">Rate</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @forelse ($deptStats as $d)
+                            <tr>
+                                <td>
+                                    <div class="cell-title">{{ $d['name'] }}</div>
+                                    <div class="cell-sub">{{ $d['code'] }}</div>
+                                </td>
+                                <td class="num">{{ $d['total'] }}</td>
+                                <td class="num"><strong>{{ $d['placed'] }}</strong></td>
+                                <td class="num">
+                                    <span class="badge {{ $d['rate'] >= 50 ? 'badge--success' : ($d['rate'] > 0 ? 'badge--warning' : 'badge--neutral') }}">
+                                        {{ $d['rate'] }}%
+                                    </span>
+                                </td>
+                            </tr>
+                        @empty
+                            <tr><td colspan="4" class="table-empty">No departments found.</td></tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="card">
+            <div class="card__head">
+                <div>
+                    <h3 class="card__title">Company-wise hiring</h3>
+                    <p class="card__sub">Top recruiters at your campus</p>
+                </div>
+            </div>
+            <div class="table-wrap">
+                <table class="data-table data-table--compact">
+                    <thead>
+                        <tr>
+                            <th>Company</th>
+                            <th class="num">Hires</th>
+                            <th class="num">Avg package</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @forelse ($companyStats as $c)
+                            <tr>
+                                <td><div class="cell-title">{{ $c['name'] }}</div></td>
+                                <td class="num"><strong>{{ $c['hires'] }}</strong></td>
+                                <td class="num">₹{{ number_format($c['avg_package']) }}</td>
+                            </tr>
+                        @empty
+                            <tr><td colspan="3" class="table-empty">No hiring recorded yet.</td></tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
+        </section>
     </div>
 
-    {{-- Department-wise + Company-wise --}}
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
-        <div class="bg-white shadow-sm rounded-lg overflow-hidden border border-gray-200">
-            <div class="px-6 py-4 border-b bg-gray-50">
-                <h2 class="font-bold text-gray-800">Department-wise Placement</h2>
+    <section class="card">
+        <div class="card__head">
+            <div>
+                <h3 class="card__title">Placement records</h3>
+                <p class="card__sub">{{ $placements->count() }} record{{ $placements->count() === 1 ? '' : 's' }} · created automatically when a student accepts an offer</p>
             </div>
-            <div class="overflow-x-auto w-full pb-4"><table class="w-full text-left border-collapse text-sm">
-                <thead class="bg-gray-50 border-b text-gray-600 uppercase tracking-wider">
+        </div>
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
                     <tr>
-                        <th class="p-3 font-semibold">Department</th>
-                        <th class="p-3 font-semibold text-right">Students</th>
-                        <th class="p-3 font-semibold text-right">Placed</th>
-                        <th class="p-3 font-semibold text-right">Rate</th>
+                        <th>Student</th>
+                        <th>Dept</th>
+                        <th>Company</th>
+                        <th>Job</th>
+                        <th class="num">Package</th>
+                        <th class="num">Year</th>
                     </tr>
                 </thead>
-                <tbody class="divide-y divide-gray-200">
-                    @forelse($deptStats as $d)
-                        <tr class="hover:bg-gray-50">
-                            <td class="p-3 font-medium text-gray-900">{{ $d['name'] }} <span class="text-xs text-gray-500">({{ $d['code'] }})</span></td>
-                            <td class="p-3 text-right text-gray-700">{{ $d['total'] }}</td>
-                            <td class="p-3 text-right text-gray-900 font-bold">{{ $d['placed'] }}</td>
-                            <td class="p-3 text-right">
-                                <span class="px-2 py-0.5 rounded text-xs font-semibold {{ $d['rate'] >= 50 ? 'bg-emerald-100 text-emerald-800' : ($d['rate'] > 0 ? 'bg-amber-100 text-amber-800' : 'bg-gray-100 text-gray-600') }}">
-                                    {{ $d['rate'] }}%
-                                </span>
+                <tbody>
+                    @forelse ($placements as $p)
+                        <tr>
+                            <td>
+                                <div class="cell-title">{{ $p->student->user->name ?? '—' }}</div>
+                                <div class="cell-sub mono">{{ $p->student->enrollment_no ?? '' }}</div>
+                            </td>
+                            <td>{{ $p->student->department->code ?? '—' }}</td>
+                            <td>{{ $p->company->name ?? '—' }}</td>
+                            <td>{{ $p->job->title ?? '—' }}</td>
+                            <td class="num"><strong>₹{{ number_format($p->package) }}</strong></td>
+                            <td class="num">{{ $p->placement_year }}</td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="6" class="table-empty">
+                                <div class="empty">
+                                    <span class="empty__icon"><x-icon name="award" /></span>
+                                    <p class="empty__title">No placement records yet</p>
+                                    <p class="empty__text">Records appear automatically when a student accepts an offer.</p>
+                                </div>
                             </td>
                         </tr>
-                    @empty
-                        <tr><td colspan="4" class="p-6 text-center text-gray-500">No departments</td></tr>
                     @endforelse
                 </tbody>
-            </table></div>
+            </table>
         </div>
-
-        <div class="bg-white shadow-sm rounded-lg overflow-hidden border border-gray-200">
-            <div class="px-6 py-4 border-b bg-gray-50">
-                <h2 class="font-bold text-gray-800">Company-wise Hiring</h2>
-            </div>
-            <div class="overflow-x-auto w-full pb-4"><table class="w-full text-left border-collapse text-sm">
-                <thead class="bg-gray-50 border-b text-gray-600 uppercase tracking-wider">
-                    <tr>
-                        <th class="p-3 font-semibold">Company</th>
-                        <th class="p-3 font-semibold text-right">Hires</th>
-                        <th class="p-3 font-semibold text-right">Avg Package</th>
-                    </tr>
-                </thead>
-                <tbody class="divide-y divide-gray-200">
-                    @forelse($companyStats as $c)
-                        <tr class="hover:bg-gray-50">
-                            <td class="p-3 font-medium text-gray-900">{{ $c['name'] }}</td>
-                            <td class="p-3 text-right text-gray-900 font-bold">{{ $c['hires'] }}</td>
-                            <td class="p-3 text-right text-gray-700">₹{{ number_format($c['avg_package']) }}</td>
-                        </tr>
-                    @empty
-                        <tr><td colspan="3" class="p-6 text-center text-gray-500">No hiring yet</td></tr>
-                    @endforelse
-                </tbody>
-            </table></div>
-        </div>
-    </div>
-
-    {{-- Placement records --}}
-    <div class="bg-white shadow-sm rounded-lg overflow-hidden border border-gray-200">
-        <div class="px-6 py-4 border-b bg-gray-50 flex justify-between items-center">
-            <h2 class="font-bold text-gray-800">Placement Records</h2>
-            <span class="text-xs text-gray-500">{{ $placements->count() }} record{{ $placements->count() === 1 ? '' : 's' }}</span>
-        </div>
-        <div class="overflow-x-auto w-full pb-4"><table class="w-full text-left border-collapse text-sm">
-            <thead class="bg-gray-50 border-b text-gray-600 uppercase tracking-wider">
-                <tr>
-                    <th class="p-3 font-semibold">Student</th>
-                    <th class="p-3 font-semibold">Dept</th>
-                    <th class="p-3 font-semibold">Company</th>
-                    <th class="p-3 font-semibold">Job</th>
-                    <th class="p-3 font-semibold text-right">Package</th>
-                    <th class="p-3 font-semibold text-right">Year</th>
-                </tr>
-            </thead>
-            <tbody class="divide-y divide-gray-200">
-                @forelse($placements as $p)
-                    <tr class="hover:bg-gray-50">
-                        <td class="p-3">
-                            <div class="font-medium text-gray-900">{{ $p->student->user->name ?? '—' }}</div>
-                            <div class="text-xs text-gray-500">{{ $p->student->enrollment_no ?? '' }}</div>
-                        </td>
-                        <td class="p-3 text-gray-700">{{ $p->student->department->code ?? '—' }}</td>
-                        <td class="p-3 text-gray-700">{{ $p->company->name ?? '—' }}</td>
-                        <td class="p-3 text-gray-700">{{ $p->job->title ?? '—' }}</td>
-                        <td class="p-3 text-right font-semibold text-gray-900">₹{{ number_format($p->package) }}</td>
-                        <td class="p-3 text-right text-gray-600">{{ $p->placement_year }}</td>
-                    </tr>
-                @empty
-                    <tr>
-                        <td colspan="6" class="p-8 text-center text-gray-500">
-                            No placement records yet. Records appear automatically when a student accepts an offer.
-                        </td>
-                    </tr>
-                @endforelse
-            </tbody>
-        </table></div>
-    </div>
+    </section>
 @endsection

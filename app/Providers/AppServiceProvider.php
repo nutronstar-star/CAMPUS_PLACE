@@ -2,8 +2,9 @@
 
 namespace App\Providers;
 
-use Illuminate\Support\ServiceProvider;
+use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\URL;
+use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -14,9 +15,12 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
-        // FIX: Force HTTPS in production to prevent Mixed Content CSS blocking
+        // Force HTTPS in production to avoid mixed-content asset blocking.
         if (config('app.env') === 'production') {
             URL::forceScheme('https');
         }
+
+        Paginator::defaultView('vendor.pagination.campus');
+        Paginator::defaultSimpleView('vendor.pagination.campus');
     }
 }

@@ -1,81 +1,138 @@
 @extends('layouts.super-admin')
+
+@section('page-title', 'Global blacklist')
+
 @section('content')
-    <div class="mb-8">
-        <h1 class="text-2xl font-bold text-gray-800">Global Blacklist</h1>
-        <p class="text-gray-500">Manage fraudulent colleges and companies.</p>
+    <div class="page-bar">
+        <p class="page-sub">Globally block fraudulent colleges and companies from the entire network.</p>
     </div>
 
-    @if(session('success')) <div class="bg-green-100 border-l-4 border-green-500 text-green-700 p-4 mb-6">{{ session('success') }}</div> @endif
-    @if(session('error')) <div class="bg-red-100 border-l-4 border-red-500 text-red-700 p-4 mb-6">{{ session('error') }}</div> @endif
+    @include('layouts.partials.alerts')
 
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-        <!-- Blacklist College Section -->
-        <div class="bg-white rounded-lg shadow-sm border border-gray-200">
-            <div class="px-6 py-4 border-b bg-gray-50"><h2 class="font-bold text-gray-800">Blacklist a College</h2></div>
-            <div class="p-6">
-                <form action="{{ route('super.blacklist.colleges', 1) }}" method="POST" id="collegeForm" onsubmit="updateCollegeAction()">
+    <div class="grid grid-2">
+        <section class="card">
+            <div class="card__head">
+                <div>
+                    <h3 class="card__title">Blacklist a college</h3>
+                    <p class="card__sub">The college is deactivated across the platform immediately.</p>
+                </div>
+                <span class="badge badge--danger"><x-icon name="graduation" class="ic--sm" /> College</span>
+            </div>
+
+            <div class="card__body">
+                <form action="{{ route('super.blacklist.colleges', 1) }}" method="POST" id="collegeForm" class="stack stack--sm">
                     @csrf
-                    <select id="collegeSelect" class="w-full border-gray-300 rounded-md mb-4" required>
-                        <option value="">Select Active College...</option>
-                        @foreach(\App\Models\College::where('status', 'verified')->get() as $c)
-                            <option value="{{ $c->id }}">{{ $c->name }}</option>
-                        @endforeach
-                    </select>
-                    <textarea name="reason" placeholder="Reason for blacklisting (min 10 chars)" class="w-full border-gray-300 rounded-md mb-4" rows="2" required></textarea>
-                    <button type="submit" class="bg-red-600 text-white px-4 py-2 rounded shadow hover:bg-red-700 w-full">Blacklist College</button>
+                    <div class="field">
+                        <label class="label" for="collegeSelect">College</label>
+                        <select id="collegeSelect" class="select" required>
+                            <option value="">Select active college…</option>
+                            @foreach (\App\Models\College::where('status', 'verified')->get() as $c)
+                                <option value="{{ $c->id }}">{{ $c->name }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label class="label" for="collegeReason">Reason</label>
+                        <textarea id="collegeReason" name="reason" rows="2" required class="textarea"
+                                  placeholder="Reason for blacklisting (min 10 characters)"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn--danger btn--block">
+                        <x-icon name="ban" /> Blacklist college
+                    </button>
                 </form>
             </div>
-            <!-- List -->
-            <div class="border-t">
-                <div class="overflow-x-auto w-full pb-4"><table class="w-full text-left text-sm">
-                    <thead class="bg-gray-50"><tr><th class="p-3">College</th><th class="p-3">Reason</th></tr></thead>
-                    <tbody class="divide-y">
-                        @foreach($blacklistedColleges as $bl)
-                            <tr><td class="p-3 font-medium">{{ $bl->college->name }}</td><td class="p-3 text-red-600">{{ $bl->reason }}</td></tr>
-                        @endforeach
-                    </tbody>
-                </table></div>
-            </div>
-        </div>
 
-        <!-- Blacklist Company Section -->
-        <div class="bg-white rounded-lg shadow-sm border border-gray-200">
-            <div class="px-6 py-4 border-b bg-gray-50"><h2 class="font-bold text-gray-800">Nationally Blacklist a Company</h2></div>
-            <div class="p-6">
-                <form action="{{ route('super.blacklist.companies', 1) }}" method="POST" id="companyForm" onsubmit="updateCompanyAction()">
+            <div class="card__head card__head--inner">
+                <div>
+                    <h3 class="card__title">Blacklisted colleges</h3>
+                    <p class="card__sub">{{ $blacklistedColleges->count() }} blocked globally</p>
+                </div>
+            </div>
+            <div class="table-wrap">
+                <table class="data-table data-table--compact">
+                    <thead>
+                        <tr><th>College</th><th>Reason</th></tr>
+                    </thead>
+                    <tbody>
+                        @forelse ($blacklistedColleges as $bl)
+                            <tr>
+                                <td><div class="cell-title">{{ $bl->college->name }}</div></td>
+                                <td><span class="badge badge--danger">{{ $bl->reason }}</span></td>
+                            </tr>
+                        @empty
+                            <tr><td colspan="2" class="table-empty">No colleges blacklisted.</td></tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="card">
+            <div class="card__head">
+                <div>
+                    <h3 class="card__title">Blacklist a company</h3>
+                    <p class="card__sub">The company can no longer post jobs on any campus.</p>
+                </div>
+                <span class="badge badge--danger"><x-icon name="briefcase" class="ic--sm" /> Company</span>
+            </div>
+
+            <div class="card__body">
+                <form action="{{ route('super.blacklist.companies', 1) }}" method="POST" id="companyForm" class="stack stack--sm">
                     @csrf
-                    <select id="companySelect" class="w-full border-gray-300 rounded-md mb-4" required>
-                        <option value="">Select Approved Company...</option>
-                        @foreach(\App\Models\Company::where('status', 'approved')->get() as $c)
-                            <option value="{{ $c->id }}">{{ $c->name }}</option>
-                        @endforeach
-                    </select>
-                    <textarea name="reason" placeholder="Reason for blacklisting (min 10 chars)" class="w-full border-gray-300 rounded-md mb-4" rows="2" required></textarea>
-                    <button type="submit" class="bg-red-600 text-white px-4 py-2 rounded shadow hover:bg-red-700 w-full">Blacklist Company</button>
+                    <div class="field">
+                        <label class="label" for="companySelect">Company</label>
+                        <select id="companySelect" class="select" required>
+                            <option value="">Select approved company…</option>
+                            @foreach (\App\Models\Company::where('status', 'approved')->get() as $c)
+                                <option value="{{ $c->id }}">{{ $c->name }}</option>
+                            @endforeach
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label class="label" for="companyReason">Reason</label>
+                        <textarea id="companyReason" name="reason" rows="2" required class="textarea"
+                                  placeholder="Reason for blacklisting (min 10 characters)"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn--danger btn--block">
+                        <x-icon name="ban" /> Blacklist company
+                    </button>
                 </form>
             </div>
-            <!-- List -->
-            <div class="border-t">
-                <div class="overflow-x-auto w-full pb-4"><table class="w-full text-left text-sm">
-                    <thead class="bg-gray-50"><tr><th class="p-3">Company</th><th class="p-3">Reason</th></tr></thead>
-                    <tbody class="divide-y">
-                        @foreach($blacklistedCompanies as $bl)
-                            <tr><td class="p-3 font-medium">{{ $bl->company->name }}</td><td class="p-3 text-red-600">{{ $bl->reason }}</td></tr>
-                        @endforeach
-                    </tbody>
-                </table></div>
+
+            <div class="card__head card__head--inner">
+                <div>
+                    <h3 class="card__title">Blacklisted companies</h3>
+                    <p class="card__sub">{{ $blacklistedCompanies->count() }} blocked globally</p>
+                </div>
             </div>
-        </div>
+            <div class="table-wrap">
+                <table class="data-table data-table--compact">
+                    <thead>
+                        <tr><th>Company</th><th>Reason</th></tr>
+                    </thead>
+                    <tbody>
+                        @forelse ($blacklistedCompanies as $bl)
+                            <tr>
+                                <td><div class="cell-title">{{ $bl->company->name }}</div></td>
+                                <td><span class="badge badge--danger">{{ $bl->reason }}</span></td>
+                            </tr>
+                        @empty
+                            <tr><td colspan="2" class="table-empty">No companies blacklisted.</td></tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
+        </section>
     </div>
 
     <script>
-        function updateCollegeAction() {
+        document.getElementById('collegeForm').addEventListener('submit', function () {
             const id = document.getElementById('collegeSelect').value;
-            if(id) document.getElementById('collegeForm').action = `/super/blacklist/colleges/${id}`;
-        }
-        function updateCompanyAction() {
+            if (id) this.action = `/super/blacklist/colleges/${id}`;
+        });
+        document.getElementById('companyForm').addEventListener('submit', function () {
             const id = document.getElementById('companySelect').value;
-            if(id) document.getElementById('companyForm').action = `/super/blacklist/companies/${id}`;
-        }
+            if (id) this.action = `/super/blacklist/companies/${id}`;
+        });
     </script>
 @endsection
