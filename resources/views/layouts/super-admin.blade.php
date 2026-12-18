@@ -81,12 +81,15 @@
         {{-- Main --}}
         <div class="flex-1 flex flex-col overflow-hidden min-w-0">
 
-            <header class="h-16 bg-white border-b border-slate-200 flex items-center justify-between px-4 lg:px-8 shrink-0">
+            <header class="h-16 bg-gradient-to-r from-indigo-600 to-indigo-700 flex items-center justify-between px-4 lg:px-8 shrink-0 shadow-sm">
                 <div class="flex items-center gap-3 min-w-0">
-                    <button @click="sidebarOpen = true" class="lg:hidden p-2 -ml-2 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-lg transition" aria-label="Open menu">
+                    <button @click="sidebarOpen = true" class="lg:hidden p-2 -ml-2 text-white hover:bg-indigo-500 rounded-lg transition" aria-label="Open menu">
                         <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
                     </button>
-                    <h2 class="text-base lg:text-xl font-semibold text-slate-800 truncate">National Oversight</h2>
+                    <div class="flex items-center gap-2">
+                        <img src="{{ asset('images/campusplace-icon.svg') }}" alt="" class="h-6 w-6">
+                        <h2 class="text-base lg:text-xl font-semibold text-white truncate">National Oversight</h2>
+                    </div>
                 </div>
                 <div class="flex items-center gap-1 lg:gap-3">
                     <span class="hidden md:inline text-sm text-slate-500">Signed in as <strong class="text-slate-800">{{ auth()->user()->name }}</strong></span>
@@ -102,7 +105,6 @@
                         </button>
                         <div x-show="open" @click.outside="open = false" x-transition
                              class="absolute right-0 mt-2 w-80 max-w-[calc(100vw-1rem)] bg-white rounded-xl shadow-2xl ring-1 ring-slate-900/5 z-50 overflow-hidden"
-                             style="display:none">
                             <div class="flex items-center justify-between px-4 py-3 border-b border-slate-100 bg-slate-50">
                                 <span class="text-sm font-semibold text-slate-700">Notifications</span>
                                 @if($unreadNotifications->count() > 0)

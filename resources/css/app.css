@@ -2,25 +2,48 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ── Design tokens ────────────────────────────────────────── */
 @layer base {
+    :root {
+        --color-primary: 79 70 229;      /* indigo-500 */
+        --color-primary-dark: 67 56 202; /* indigo-600 */
+        --color-accent: 16 185 129;      /* emerald-500 */
+        --color-bg: 248 250 252;         /* slate-50 */
+        --color-surface: 255 255 255;    /* white */
+        --color-text: 30 41 59;          /* slate-800 */
+        --color-muted: 94 114 130;       /* slate-500 */
+        --color-border: 226 232 240;     /* slate-200 */
+    }
+
     html { -webkit-text-size-adjust: 100%; }
     body { @apply antialiased; }
     button, a { -webkit-tap-highlight-color: transparent; }
+
     ::-webkit-scrollbar { width: 8px; height: 8px; }
     ::-webkit-scrollbar-thumb { @apply bg-slate-300 rounded-full; }
     ::-webkit-scrollbar-thumb:hover { @apply bg-slate-400; }
 }
 
+/* ── Gradient backgrounds ─────────────────────────────────── */
+.bg-app-gradient {
+    background: linear-gradient(135deg, #f0f9ff 0%, #e0e7ff 50%, #fce7f3 100%);
+}
+
+.bg-hero-gradient {
+    background: linear-gradient(135deg, #4f46e5 0%, #06b6d4 60%, #10b981 100%);
+}
+
+/* ── Components ───────────────────────────────────────────── */
 @layer components {
     .card { @apply bg-white rounded-xl shadow-sm border border-slate-200/70; }
     .card-header { @apply px-4 sm:px-6 py-3 sm:py-4 border-b border-slate-200/70 bg-slate-50/60; }
     .card-body { @apply p-4 sm:p-6; }
 
     .btn { @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all shadow-sm focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed; }
-    .btn-primary   { @apply bg-sky-600 text-white hover:bg-sky-700 focus:ring-sky-500; }
-    .btn-success   { @apply bg-emerald-600 text-white hover:bg-emerald-700 focus:ring-emerald-500; }
-    .btn-danger    { @apply bg-rose-600 text-white hover:bg-rose-700 focus:ring-rose-500; }
-    .btn-warning   { @apply bg-amber-500 text-white hover:bg-amber-600 focus:ring-amber-400; }
+    .btn-primary   { @apply bg-indigo-600 text-white hover:bg-indigo-700 focus:ring-indigo-500 shadow-lg shadow-indigo-200/50; }
+    .btn-success   { @apply bg-emerald-600 text-white hover:bg-emerald-700 focus:ring-emerald-500 shadow-lg shadow-emerald-200/50; }
+    .btn-danger    { @apply bg-rose-600 text-white hover:bg-rose-700 focus:ring-rose-500 shadow-lg shadow-rose-200/50; }
+    .btn-warning   { @apply bg-amber-500 text-white hover:bg-amber-600 focus:ring-amber-400 shadow-lg shadow-amber-200/50; }
     .btn-secondary { @apply bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 focus:ring-slate-400; }
     .btn-ghost     { @apply bg-transparent text-slate-600 hover:bg-slate-100 shadow-none; }
 
@@ -28,11 +51,22 @@
     .badge-success { @apply bg-emerald-100 text-emerald-800 ring-1 ring-emerald-200; }
     .badge-warning { @apply bg-amber-100 text-amber-800 ring-1 ring-amber-200; }
     .badge-danger  { @apply bg-rose-100 text-rose-800 ring-1 ring-rose-200; }
-    .badge-info    { @apply bg-sky-100 text-sky-800 ring-1 ring-sky-200; }
+    .badge-info    { @apply bg-indigo-100 text-indigo-800 ring-1 ring-indigo-200; }
     .badge-neutral { @apply bg-slate-100 text-slate-700 ring-1 ring-slate-200; }
+
+    /* Nav link with colored underline */
+    .nav-link { @apply flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium transition-colors text-slate-600 hover:bg-slate-100 hover:text-indigo-600; }
+    .nav-link.active { @apply bg-indigo-50 text-indigo-600 border-r-2 border-indigo-600; }
+
+    /* Section headings */
+    .section-title { @apply text-xl font-bold text-slate-800 flex items-center gap-2 mb-6; }
+    .section-subtitle { @apply text-sm text-slate-500 mb-4; }
 }
 
+/* ── Utilities ────────────────────────────────────────────── */
 @layer utilities {
+    .text-balance { text-wrap: balance; }
+
     @media (max-width: 767px) {
         .overflow-hidden > table,
         .overflow-x-auto > table {
@@ -46,4 +80,13 @@
             -webkit-overflow-scrolling: touch;
         }
     }
+}
+
+/* ── Page-level tweaks ────────────────────────────────────── */
+.page-bg {
+    background: var(--color-bg);
+}
+
+.glass-panel {
+    @apply bg-white/80 backdrop-blur-md border border-white/50 shadow-sm;
 }

@@ -11,7 +11,7 @@
             @vite(['resources/css/app.css', 'resources/js/app.js'])
         @endif
     </head>
-    <body class="font-sans antialiased text-slate-800 bg-slate-50">
+    <body class="font-sans antialiased text-slate-800 page-bg min-h-screen">
         <div class="min-h-screen">
             @include('layouts.navigation')
 
