@@ -344,6 +344,16 @@ img {
 .bg-gray-500 { background-color: #6b7280; }
 .bg-transparent { background-color: transparent; }
 
+.bg-green-100 { background-color: #d1fae5; }
+.bg-green-500 { background-color: #10b981; }
+.text-green-600 { color: #059669; }
+.border-green-500 { border-color: #10b981; }
+.border-l-4 { border-left-width: 4px; }
+
+/* ── Focus variants ────────────────────────────────────────────────────── */
+.focus\:border-sky-500:focus { border-color: #0ea5e9; }
+.focus\:ring-sky-500:focus { box-shadow: 0 0 0 2px rgba(14, 165, 233, 0.5); }
+
 /* Gradients */
 .bg-gradient-to-b {
     background-image: linear-gradient(to bottom, var(--tw-gradient-stops));
@@ -376,7 +386,30 @@ img {
 .backdrop-blur-sm { backdrop-filter: blur(4px); }
 .drop-shadow-lg { filter: drop-shadow(0 10px 8px rgb(0 0 0 / 0.1)) drop-shadow(0 4px 3px rgb(0 0 0 / 0.1)); }
 
+/* ── Ring utilities ────────────────────────────────────────────────────── */
+.ring-1 { box-shadow: 0 0 0 1px rgb(0 0 0 / 0.05); }
+.ring-2 { box-shadow: 0 0 0 2px rgb(0 0 0 / 0.05); }
+.ring-black { box-shadow-color: #000000; }
+.ring-blue { box-shadow-color: #2563eb; }
+.ring-indigo { box-shadow-color: #4f46e5; }
+.ring-orange { box-shadow-color: #f97316; }
+.ring-red { box-shadow-color: #ef4444; }
+.ring-sky { box-shadow-color: #0ea5e9; }
+.ring-slate { box-shadow-color: #1e293b; }
+.ring-white { box-shadow-color: #ffffff; }
+.ring-offset-2 { box-shadow: 0 0 0 2px #ffffff, 0 0 0 1px rgb(0 0 0 / 0.05); }
+
+.ring-1.ring-black { box-shadow: 0 0 0 1px rgb(0 0 0 / 0.05); }
+.ring-1.ring-black.ring-opacity-5 { box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.05); }
+
+/* ── Opacity modifiers ─────────────────────────────────────────────────── */
 .opacity-0 { opacity: 0; }
+.opacity-5 { opacity: 0.05; }
+.opacity-50 { opacity: 0.5; }
+.opacity-60 { opacity: 0.6; }
+.opacity-90 { opacity: 0.9; }
+
+/* ── Transition ────────────────────────────────────────────────────────── */
 .opacity-50 { opacity: 0.5; }
 .opacity-60 { opacity: 0.6; }
 .opacity-90 { opacity: 0.9; }
