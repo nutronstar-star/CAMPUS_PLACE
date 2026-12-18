@@ -1167,3 +1167,138 @@ div\:has\(\> table\):has(> table) {
     -webkit-box-orient: vertical;
     overflow: hidden;
 }
+
+/* ── Mobile Fixes ──────────────────────────────────────────────────────── */
+@media (max-width: 639px) {
+    /* Auth card full width on phones */
+    .auth-card {
+        max-width: 100%;
+        padding: 1.5rem;
+        border-radius: 1rem;
+        margin: 0 0.5rem;
+    }
+    .auth-page {
+        padding: 1rem;
+        align-items: flex-start;
+        padding-top: 2rem;
+    }
+
+    /* Demo login buttons stack vertically */
+    .demo-grid {
+        grid-template-columns: 1fr !important;
+    }
+    .demo-grid a {
+        text-align: center;
+        justify-content: center;
+    }
+
+    /* Better mobile padding on containers */
+    .container {
+        padding: 0 0.75rem;
+    }
+
+    /* Smaller headers on mobile */
+    .text-4xl { font-size: 2.5rem; }
+    .text-6xl { font-size: 3rem; }
+
+    /* Sidebar improvements */
+    .sidebar {
+        width: 100%;
+        max-width: 280px;
+        z-index: 60;
+    }
+    .mobile-backdrop {
+        z-index: 50;
+    }
+
+    /* Main content takes full width */
+    .main-content {
+        margin-left: 0 !important;
+        width: 100% !important;
+        padding: 0 0.75rem !important;
+    }
+
+    /* Table responsive */
+    .table-wrap {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    /* Buttons full width on mobile where needed */
+    .btn.w-full {
+        width: 100%;
+    }
+
+    /* Header adjustments */
+    .top-nav .nav-container {
+        padding: 0 0.75rem;
+        height: 3.5rem;
+    }
+
+    /* Dashboard headers */
+    header.h-16 {
+        height: 3.5rem;
+        padding: 0 0.75rem;
+    }
+
+    /* Stats cards stack */
+    .grid-cols-4, .grid-cols-3, .grid-cols-2 {
+        grid-template-columns: 1fr !important;
+        gap: 1rem !important;
+    }
+
+    /* Form inputs full width */
+    .input {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    /* Hide desktop-only elements */
+    .lg\:hidden { display: none !important; }
+    .sm\:hidden { display: none !important; }
+    .md\:hidden { display: none !important; }
+
+    /* Mobile hamburger menu visible */
+    .sm\:flex { display: none !important; }
+    
+    /* Ensure mobile menu shows */
+    .mobile-menu {
+        position: fixed;
+        top: 3.5rem;
+        left: 0;
+        right: 0;
+        width: 100%;
+        max-height: 60vh;
+        overflow-y: auto;
+        z-index: 55;
+    }
+
+    /* Notification panel full width on mobile */
+    .notifications-panel {
+        width: 100%;
+        max-width: 100%;
+        left: 0;
+        right: 0;
+        margin: 0;
+    }
+
+    /* Avatar smaller on mobile */
+    .avatar {
+        width: 2rem;
+        height: 2rem;
+        font-size: 0.625rem;
+    }
+}
+
+/* ── iOS Safari Fixes ─────────────────────────────────────────────────── */
+@supports (-webkit-touch-callout: none) {
+    .min-h-screen { min-height: -webkit-fill-available; }
+    .h-screen { height: -webkit-fill-available; }
+}
+
+/* ── Prevent horizontal scroll ────────────────────────────────────────── */
+html, body {
+    overflow-x: hidden;
+    max-width: 100%;
+}
+

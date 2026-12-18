@@ -5,7 +5,7 @@
     <!-- Quick Evaluator Login -->
     <div class="mb-8 p-4 bg-indigo-50 border border-indigo-200 rounded-lg shadow-sm">
         <h3 class="text-center text-sm font-bold text-indigo-900 mb-3 uppercase tracking-wide">Quick Demo Login (For Evaluators)</h3>
-        <div class="grid grid-cols-2 gap-3">
+        <div class="grid grid-cols-2 gap-3 demo-grid">
             <a href="{{ route('demo.login', 'super_admin') }}" class="bg-indigo-600 hover:bg-indigo-700 text-white text-center text-sm font-medium py-2 rounded transition shadow-sm">Super Admin</a>
             <a href="{{ route('demo.login', 'college_admin') }}" class="bg-sky-600 hover:bg-sky-700 text-white text-center text-sm font-medium py-2 rounded transition shadow-sm">College Admin</a>
             <a href="{{ route('demo.login', 'student') }}" class="bg-emerald-600 hover:bg-emerald-700 text-white text-center text-sm font-medium py-2 rounded transition shadow-sm">Student</a>
