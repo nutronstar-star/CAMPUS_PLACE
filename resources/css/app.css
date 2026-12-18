@@ -1,3 +1,49 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+    html { -webkit-text-size-adjust: 100%; }
+    body { @apply antialiased; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-thumb { @apply bg-slate-300 rounded-full; }
+    ::-webkit-scrollbar-thumb:hover { @apply bg-slate-400; }
+}
+
+@layer components {
+    .card { @apply bg-white rounded-xl shadow-sm border border-slate-200/70; }
+    .card-header { @apply px-4 sm:px-6 py-3 sm:py-4 border-b border-slate-200/70 bg-slate-50/60; }
+    .card-body { @apply p-4 sm:p-6; }
+
+    .btn { @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold transition-all shadow-sm focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed; }
+    .btn-primary   { @apply bg-sky-600 text-white hover:bg-sky-700 focus:ring-sky-500; }
+    .btn-success   { @apply bg-emerald-600 text-white hover:bg-emerald-700 focus:ring-emerald-500; }
+    .btn-danger    { @apply bg-rose-600 text-white hover:bg-rose-700 focus:ring-rose-500; }
+    .btn-warning   { @apply bg-amber-500 text-white hover:bg-amber-600 focus:ring-amber-400; }
+    .btn-secondary { @apply bg-white text-slate-700 border border-slate-300 hover:bg-slate-50 focus:ring-slate-400; }
+    .btn-ghost     { @apply bg-transparent text-slate-600 hover:bg-slate-100 shadow-none; }
+
+    .badge { @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold whitespace-nowrap; }
+    .badge-success { @apply bg-emerald-100 text-emerald-800 ring-1 ring-emerald-200; }
+    .badge-warning { @apply bg-amber-100 text-amber-800 ring-1 ring-amber-200; }
+    .badge-danger  { @apply bg-rose-100 text-rose-800 ring-1 ring-rose-200; }
+    .badge-info    { @apply bg-sky-100 text-sky-800 ring-1 ring-sky-200; }
+    .badge-neutral { @apply bg-slate-100 text-slate-700 ring-1 ring-slate-200; }
+}
+
+@layer utilities {
+    @media (max-width: 767px) {
+        .overflow-hidden > table,
+        .overflow-x-auto > table {
+            min-width: 640px;
+        }
+        div.bg-white.rounded-lg.overflow-hidden:has(> table),
+        div.bg-white.rounded-xl.overflow-hidden:has(> table),
+        div.bg-white.shadow.rounded-lg.overflow-hidden:has(> table),
+        div.bg-white.shadow-sm.rounded-lg.overflow-hidden:has(> table) {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+    }
+}
