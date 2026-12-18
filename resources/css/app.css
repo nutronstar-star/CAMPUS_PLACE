@@ -2343,6 +2343,7 @@ table {
     gap: 6px;
 }
 
+.site-nav > a:not(.btn),
 .site-nav__link {
     padding: 8px 12px;
     font-size: 0.8125rem;
@@ -2352,11 +2353,13 @@ table {
     transition: color 0.16s ease, background 0.16s ease;
 }
 
+.site-nav > a:not(.btn):hover,
 .site-nav__link:hover {
     color: var(--text);
     background: var(--surface-soft);
 }
 
+.site-nav > a:not(.btn).is-active,
 .site-nav__link.is-active {
     color: var(--accent-ink);
     background: var(--accent-soft);
@@ -2453,21 +2456,19 @@ table {
 
 .hero__visual {
     position: relative;
+    padding-bottom: 10px;
 }
 
+/* The SVG logo is already a complete card, so this wrapper only reserves
+   room for the two floating badges above and below it. */
 .hero__frame {
     position: relative;
-    overflow: hidden;
-    padding: 14px;
-    background: linear-gradient(160deg, #ffffff 0%, #f2f7ff 100%);
-    border: 1px solid var(--line);
-    border-radius: var(--radius-xl);
-    box-shadow: var(--shadow-lg);
+    padding: 36px 14px;
 }
 
 .hero__frame img {
+    display: block;
     width: 100%;
-    border-radius: 16px;
 }
 
 .hero__glow {
@@ -2506,13 +2507,13 @@ table {
 }
 
 .float-card--top {
-    top: 34px;
-    right: -18px;
+    top: -16px;
+    right: -10px;
 }
 
 .float-card--bottom {
-    bottom: 28px;
-    left: -22px;
+    bottom: -16px;
+    left: -10px;
 }
 
 .float-card__icon {
@@ -3103,11 +3104,11 @@ table {
     }
 
     .float-card--top {
-        right: 8px;
+        right: 0;
     }
 
     .float-card--bottom {
-        left: 8px;
+        left: 0;
     }
 }
 
@@ -3378,6 +3379,14 @@ table {
 
     .float-card {
         display: none;
+    }
+
+    .hero__frame {
+        padding: 0;
+    }
+
+    .hero__visual {
+        padding-bottom: 0;
     }
 
     .site-header__inner {
