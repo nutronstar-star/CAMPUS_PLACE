@@ -17,6 +17,12 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
+        // Idempotent: skip if already seeded
+        if (User::where('email', 'super@campusplace.in')->exists()) {
+            $this->command->info('Already seeded. Skipping.');
+            return;
+        }
+
         // 1. STATES
         $states = collect([
             ['name' => 'Maharashtra',   'code' => 'MH'],

@@ -14,7 +14,7 @@
     {{-- Mobile backdrop --}}
     <div x-show="sidebarOpen" x-transition.opacity.duration.200ms
          class="fixed inset-0 z-40 bg-slate-900/60 backdrop-blur-sm lg:hidden"
-         @click="sidebarOpen = false" style="display:none"></div>
+         @click="sidebarOpen = false"></div>
 
     <div class="flex h-screen overflow-hidden">
 
